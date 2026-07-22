@@ -1,7 +1,7 @@
-import { use, useState } from "react";
+import { useState } from "react";
 
 import Perfil from "./components/perfil";
-import Formulario from "./components/Formulario";
+import FormUsuario from "./components/FormUsuario";
 import ReposList from "./components/ReposList";
 
 
@@ -11,10 +11,10 @@ function App() {
 
     return(
       <>
-      <input type="text" onBlur={(e) => setNomeUsuario(e.target.value)} />
       {/* Dentro dos componentes "tags (ex: <Perfil  />)" podemos passar propriedades coforme mostrado abaixo por meio de atributos*/}
-      
+      <FormUsuario aoPesquisar={setNomeUsuario} />
       {nomeUsuario.length > 4 &&(
+
         <>
           <Perfil nomeUsuario={nomeUsuario} />
           <ReposList nomeUsuario={nomeUsuario} />
